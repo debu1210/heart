@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Rotating Heart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ui-wrapper">
+        <div id="ui" class="love_horizontal"></div>
+    </div>
+
+    <script>
+        const uiContainer = document.getElementById('ui');
+        const totalWords = 180; 
+
+        for (let i = 0; i < totalWords; i++) {
+            let t = (i / totalWords) * 2 * Math.PI;
+            
+            // Mathematical heart geometry
+            let x = 16 * Math.pow(Math.sin(t), 3);
+            let y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t));
+            let z = Math.sin(t * 2) * 6; 
+
+            const scale = 12;
+            x *= scale;
+            y *= scale;
+            z *= scale;
+
+            const word = document.createElement('div');
+            word.className = 'love_word';
+            word.innerText = 'I love you';
+            
+            // Combined string prevents CSS styling overrides
+            word.style.transform = `translate3d(${x}px, ${y}px, ${z}px) translateY(-50%) translateX(-50%) rotateZ(-30deg)`;
+
+            uiContainer.appendChild(word);
+        }
+    </script>
+</body>
+</html>
